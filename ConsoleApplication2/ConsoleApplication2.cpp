@@ -1,22 +1,40 @@
 ﻿#include <iostream>
-using namespace std;
 int main()
 {
 	int base = 0;
 	int missingTasks = 0;
 
 	std::cout << "Enter your base mark: ";
-	std::cin >> base;
+	if (!(std::cin >> base)) {
+		std::cerr << "Error: base mark must be an integer.\n";
+		return 1;
+	}
+	if (base < 0 || base > 100) {
+		std::cerr << "Error: base mark must be between 0 and 100.\n";
+		return 1;
+	}
 
 	std::cout << "Enter your missing tasks: ";
-	std::cin >> missingTasks;
+	if (!(std::cin >> missingTasks)) {
+		std::cerr << "Error: missing tasks must be an integer.\n";
+		return 1;
+	}
+	if (missingTasks < 0 || missingTasks > 4) {
+		std::cerr << "Error: missing tasks must be between 0 and 4.\n";
+		return 1;
+	}
 
 	int deduction = 8 * missingTasks;
-	int adjusted = std::max(0, base - deduction);
+	int adjusted = 0;
+	if (base >= deduction) {
+		adjusted = base - deduction;
+	}
+	else {
+		adjusted = 0;
+	}
 
 	std::cout << "Deduction: " << deduction << "\n";
 	std::cout << "Adjusted mark: " << adjusted << "\n";
-
 	std::cout << "Result: ";
 
 	if (adjusted < 50) {
@@ -29,5 +47,5 @@ int main()
 		std::cout << "Minimum reached\n";
 	}
 
-		return 0;
+	return 0;
 }
